@@ -147,7 +147,7 @@ impl WordsApi {
     pub async fn compare_document(
         &self,
         request: CompareDocumentRequest,
-    ) -> SdkResult<DocumentResponse> {
+    ) -> SdkResult<CompareDocumentResponse> {
         let response = self.client.execute(&request).await?;
         request.parse_response(response).await
     }

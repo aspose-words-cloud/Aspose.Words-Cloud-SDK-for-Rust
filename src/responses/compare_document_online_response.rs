@@ -34,7 +34,7 @@ use crate::{SdkError, SdkResult};
 #[derive(Debug, Serialize)]
 pub struct CompareDocumentOnlineResponse {
     #[serde(rename = "Model", skip_serializing_if = "Option::is_none")]
-        pub model: Option<DocumentResponse>,
+        pub model: Option<CompareDocumentResponse>,
     #[serde(rename = "Document", skip_serializing_if = "Option::is_none")]
         pub document: Option<std::collections::HashMap<String, Vec<u8>>>,
 }
@@ -50,9 +50,9 @@ impl CompareDocumentOnlineResponse {
             let position = parts.iter().position(|part| {
             part.name.as_deref().is_some_and(|name| name.eq_ignore_ascii_case("Model"))
             });
-            let Some(position) = position else { return Ok::<Option<DocumentResponse>, SdkError>(None); };
+            let Some(position) = position else { return Ok::<Option<CompareDocumentResponse>, SdkError>(None); };
             let part = parts.remove(position);
-            Ok::<Option<DocumentResponse>, SdkError>(Some(serde_json::from_slice::<DocumentResponse>(&part.data)?))
+            Ok::<Option<CompareDocumentResponse>, SdkError>(Some(serde_json::from_slice::<CompareDocumentResponse>(&part.data)?))
             }.await?,
             document: async {
             let position = parts.iter().position(|part| {

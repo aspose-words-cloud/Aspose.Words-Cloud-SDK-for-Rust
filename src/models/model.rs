@@ -125,6 +125,7 @@ fn deserialize_model_value(value: Value) -> SdkResult<ModelBox> {
         "CommentsResponse" => Ok(serde_json::from_value::<CommentsResponse>(value)?.into()),
         "CommentUpdate" => Ok(serde_json::from_value::<CommentUpdate>(value)?.into()),
         "CompareData" => Ok(serde_json::from_value::<CompareData>(value)?.into()),
+        "CompareDocumentResponse" => Ok(serde_json::from_value::<CompareDocumentResponse>(value)?.into()),
         "CompareOptions" => Ok(serde_json::from_value::<CompareOptions>(value)?.into()),
         "CompressOptions" => Ok(serde_json::from_value::<CompressOptions>(value)?.into()),
         "CompressResponse" => Ok(serde_json::from_value::<CompressResponse>(value)?.into()),
