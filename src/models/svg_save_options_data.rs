@@ -139,4 +139,6 @@ pub enum SvgSaveOptionsDataTextOutputModeEnum {
         UseTargetMachineFonts,
     #[serde(rename = "UsePlacedGlyphs")]
         UsePlacedGlyphs,
+    #[serde(rename = "UseWebFonts")]
+        UseWebFonts,
 }
