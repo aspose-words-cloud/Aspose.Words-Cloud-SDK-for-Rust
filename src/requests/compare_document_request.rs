@@ -127,15 +127,15 @@ impl CompareDocumentRequest {
         self
     }
 
-    async fn parse_response_data(response: ResponseData) -> SdkResult<DocumentResponse> {
-        Ok(serde_json::from_slice::<DocumentResponse>(&response.body)?)
+    async fn parse_response_data(response: ResponseData) -> SdkResult<CompareDocumentResponse> {
+        Ok(serde_json::from_slice::<CompareDocumentResponse>(&response.body)?)
     }
 
 }
 
 #[async_trait]
 impl TypedRequest for CompareDocumentRequest {
-    type Response = DocumentResponse;
+    type Response = CompareDocumentResponse;
 
     async fn parse_response(&self, response: ResponseData) -> SdkResult<Self::Response> {
         Self::parse_response_data(response).await
